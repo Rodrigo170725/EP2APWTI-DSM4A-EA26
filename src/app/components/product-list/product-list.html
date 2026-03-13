@@ -1,0 +1,96 @@
+<div class="card mb-4">
+  <div class="card-header bg-primary text-white">
+    <h5 class="mb-0">{{ productoEditando ? 'EDITAR PRODUCTO' : 'NUEVO PRODUCTO' }}</h5>
+  </div>
+  <div class="card-body">
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Nombre del Producto</label>
+        <input type="text" class="form-control" 
+               [(ngModel)]="nombreInput" name="nombre" 
+               placeholder="Ej. Smartphone"
+               (keyup.enter)="guardarProducto()">
+      </div>
+      <div class="col-md-5 mb-3">
+        <label class="form-label">Descripción</label>
+        <input type="text" class="form-control" 
+               [(ngModel)]="descripcionInput" name="descripcion" 
+               placeholder="Ej. 128GB, 6GB RAM"
+               (keyup.enter)="guardarProducto()">
+      </div>
+      <div class="col-md-3 mb-3">
+        <label class="form-label">Precio ($)</label>
+        <input type="number" class="form-control" 
+               [(ngModel)]="precioInput" name="precio" 
+               placeholder="Ej. 5000"
+               (keyup.enter)="guardarProducto()">
+      </div>
+    </div>
+    
+    <div class="d-flex gap-2">
+      <button class="btn" 
+              [class.btn-primary]="!productoEditando"
+              [class.btn-success]="productoEditando"
+              (click)="guardarProducto()">
+        {{ productoEditando ? 'Actualizar Producto' : 'Guardar Producto' }}
+      </button>
+      
+      @if (productoEditando) {
+        <button class="btn btn-secondary" (click)="cancelarEdicion()">
+          Cancelar
+        </button>
+      }
+    </div>
+  </div>
+</div>
+
+<!-- TABLA DE PRODUCTOS (CON @if y @for) -->
+<div class="card">
+  <div class="card-header bg-dark text-white">
+    <h5 class="mb-0">LISTA DE PRODUCTOS</h5>
+  </div>
+  <div class="card-body">
+    <table class="table table-bordered table-striped table-hover">
+      <thead class="table-dark">
+        <tr>
+          <th>#ID</th>
+          <th>Nombre</th>
+          <th>Descripción</th>
+          <th>Precio</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (producto of productos; track producto.id) {
+          <tr>
+            <td>{{ producto.id }}</td>
+            <td>{{ producto.nombre }}</td>
+            <td>{{ producto.descripcion }}</td>
+            <td class="fw-bold text-success">${{ producto.precio.toFixed(2) }}</td>
+            <td>
+              <button class="btn btn-sm btn-warning me-2" (click)="editarProducto(producto)">
+                Editar
+              </button>
+              <button class="btn btn-sm btn-danger" (click)="eliminarProducto(producto.id)">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="text-center text-muted py-4">
+              No hay productos registrados. ¡Agrega uno!
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    
+    <!-- 👇 NUEVA SINTAXIS @if -->
+    @if (productos.length > 0) {
+      <div class="alert alert-info mt-3">
+        Total de productos: <strong>{{ productos.length }}</strong>
+      </div>
+    }
+  </div>
+</div>
